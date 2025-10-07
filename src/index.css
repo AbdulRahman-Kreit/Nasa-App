@@ -1,0 +1,184 @@
+/* Start Variables */
+:root {
+    /* Colors */
+    --main-bg-color: #030615;
+    /* Transitions */
+    --main-transition: 0.3s;
+}
+/* End Variables */
+/* Start Main Settings */
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    font-family: "Rubik", sans-serif;
+    background-color: var(--main-bg-color);
+    color: white;
+}
+ul {
+    list-style: none;
+}
+a {
+    text-decoration: none;
+}
+button {
+    border: none;
+    outline: none;
+    cursor: pointer;
+}
+#root {
+    min-height: 100vh;
+    display: flex;
+    position: relative;
+}
+/* End Main Settings */
+/* Start Loading State */
+.loading-state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+}
+.loading-state i {
+    opacity: 0.5;
+    font-size: 3rem;
+    animation: spin 1s linear infinite;
+}
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+/* End Loading State */
+/* Start Main Component */
+.img-box {
+    display: flex;
+    flex-direction: column;
+}
+.bg-image {
+    width: 100%;
+    height: 100%;
+    flex: 1;
+    object-fit: cover;
+}
+/* End Main Component */
+/* Start Side Bar Component */
+.sidebar {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+}
+.sidebar .bg-overlay {
+    position: absolute;
+    inset: 0;
+    background-color: var(--main-bg-color);
+    opacity: 0.6;
+}
+.sidebar .content {
+    z-index: 15;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+    overflow: scroll;
+    height: 100%;
+    width: 90%;
+    max-width: 800px;
+    margin-left: auto;
+    background-color: var(--main-bg-color);
+}
+.sidebar .content h2 {
+    font-size: 32px;
+}
+.sidebar .content .text-box {
+    flex: 1;
+}
+.sidebar .content .text-box p:first-of-type {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+.sidebar .content .text-box p:last-of-type {
+    font-size: 16px;
+    line-height: 1.8;
+}
+.sidebar .content .btn {
+    background-color: transparent;
+    color: white;
+    margin-right: auto;
+    font-weight: bold;
+    transition: var(--main-transition);
+}
+.sidebar .content .btn i {
+    font-size: 1.3rem;
+}
+.sidebar .content .btn:hover {
+    opacity: 0.7;
+    padding-left: 1rem;
+}
+@media (min-width: 640px) {
+    .sidebar {
+        position: relative;
+        inset: unset;
+        min-width: 30%;
+        box-shadow: 0 0 40px 10px var(--main-bg-color);
+    }
+    .sidebar .content {
+        margin: unset;
+    }
+}
+/* End Side Bar Component */
+/* Start Footer Component */
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem;
+}
+footer .bg-gradient {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to top, var(--main-bg-color), transparent);
+}
+footer .text-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+footer .text-box h1 {
+    font-size: 24px;
+    font-weight: 200;
+}
+footer .text-box h2 {
+    font-size: 1.6rem;
+}
+footer .info-btn {
+    background-color: transparent;
+    color: white;
+    padding: 1rem;
+    transition: var(--main-transition);
+}
+footer .info-btn:hover {
+    opacity: 0.7;
+}
+footer .info-btn i {
+    font-size: 1.3rem;
+}
+/* End Footer Component */
